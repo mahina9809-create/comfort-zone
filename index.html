@@ -1,0 +1,566 @@
+DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PillowNest – Comfort Meets Style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="showPage('home')" style="cursor:pointer">
+      <span class="logo-name">🪶 PillowNest</span>
+      <span class="logo-tag">Comfort Meets Style</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+      <li><a href="#" onclick="showPage('about')" id="nav-about">About</a></li>
+      <li><a href="#" onclick="showPage('collection')" id="nav-collection">Collection</a></li>
+      <li><a href="#" onclick="showPage('gallery')" id="nav-gallery">Gallery</a></li>
+      <li><a href="#" onclick="showPage('reviews')" id="nav-reviews">Reviews</a></li>
+      <li><a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <button onclick="showPage('collection')" title="Search">🔍</button>
+      <button title="Wishlist">🤍</button>
+      <button class="cart-badge" onclick="showToast('Cart has 0 items')" title="Cart">
+        🛒<span class="cart-count">0</span>
+      </button>
+      <button class="hamburger" onclick="toggleMenu()" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('home');toggleMenu()">Home</a>
+  <a href="#" onclick="showPage('about');toggleMenu()">About</a>
+  <a href="#" onclick="showPage('collection');toggleMenu()">Collection</a>
+  <a href="#" onclick="showPage('gallery');toggleMenu()">Gallery</a>
+  <a href="#" onclick="showPage('reviews');toggleMenu()">Reviews</a>
+  <a href="#" onclick="showPage('contact');toggleMenu()">Contact</a>
+</div>
+
+<!-- ==============================
+     HOME PAGE
+================================-->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section class="hero">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1616627547584-bf28cee262db?w=1600&q=85" alt="Luxury pillows bedroom">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Comfort<br><em>Meets Style</em></h1>
+      <p>Soft pillows and home decor that bring comfort, beauty and elegance to your space.</p>
+      <button class="btn btn-primary" onclick="showPage('collection')">Explore Collection</button>
+    </div>
+  </section>
+
+  <!-- Featured Collection -->
+  <section class="featured">
+    <div class="section-title">
+      <h2>Featured Collection</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="featured-grid">
+      <div class="featured-card" onclick="showPage('collection')">
+        <img src="https://images.unsplash.com/photo-1588880331179-bc9b93a8cb5e?w=500&q=80" alt="Luxury Pillows">
+        <div class="featured-card-info"><h3>Luxury Pillows</h3></div>
+      </div>
+      <div class="featured-card" onclick="showPage('collection')">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&q=80" alt="Cotton Pillows">
+        <div class="featured-card-info"><h3>Cotton Pillows</h3></div>
+      </div>
+      <div class="featured-card" onclick="showPage('collection')">
+        <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?w=500&q=80" alt="Modern Cushions">
+        <div class="featured-card-info"><h3>Modern Cushions</h3></div>
+      </div>
+      <div class="featured-card" onclick="showPage('collection')">
+        <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=500&q=80" alt="Bedroom Decor">
+        <div class="featured-card-info"><h3>Bedroom Decor</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="why-choose">
+    <div class="section-title"><h2>Why Choose Us</h2><div class="section-divider"></div></div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon">✦</div><h3>Premium Quality</h3><p>We use the finest materials sourced sustainably for lasting luxury.</p></div>
+      <div class="why-card"><div class="why-icon">☁️</div><h3>Soft Fabric</h3><p>Ultra soft cotton for maximum comfort every single night.</p></div>
+      <div class="why-card"><div class="why-icon">🏡</div><h3>Modern Design</h3><p>Timeless, trendy and elegant designs for your home.</p></div>
+      <div class="why-card"><div class="why-icon">💛</div><h3>Affordable Prices</h3><p>Luxury you love, prices you can afford every day.</p></div>
+    </div>
+  </section>
+
+  <!-- Best Sellers -->
+  <section class="bestsellers">
+    <div class="section-title"><h2>Best Sellers</h2><div class="section-divider"></div></div>
+    <div class="products-grid">
+      <div class="product-card" onclick="addToCart('Velvet Luxe Pillow')">
+        <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?w=500&q=80" alt="Velvet Luxe Pillow">
+        <div class="product-info"><h3>Velvet Luxe Pillow</h3><p>A soft velvet pillow for a luxurious feel.</p><span class="product-price">$29.99</span></div>
+      </div>
+      <div class="product-card" onclick="addToCart('Cotton Comfort Pillow')">
+        <img src="https://images.unsplash.com/photo-1616627547584-bf28cee262db?w=500&q=80" alt="Cotton Comfort Pillow">
+        <div class="product-info"><h3>Cotton Comfort Pillow</h3><p>Breathable cotton for ultimate comfort.</p><span class="product-price">$24.99</span></div>
+      </div>
+      <div class="product-card" onclick="addToCart('Boho Textured Cushion')">
+        <img src="https://images.unsplash.com/photo-1591370874773-6702e8f12fd8?w=500&q=80" alt="Boho Textured Cushion">
+        <div class="product-info"><h3>Boho Textured Cushion</h3><p>Add charm with boho texture.</p><span class="product-price">$27.99</span></div>
+      </div>
+      <div class="product-card" onclick="addToCart('Classic Striped Pillow')">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&q=80" alt="Classic Striped Pillow">
+        <div class="product-info"><h3>Classic Striped Pillow</h3><p>Timeless design for every home.</p><span class="product-price">$22.99</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews -->
+  <section class="reviews-section">
+    <div class="section-title"><h2>Customer Reviews</h2><div class="section-divider"></div></div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <p class="review-text">"Amazing quality and super soft! Totally enhanced the look of my bedroom."</p>
+        <div class="reviewer">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Sarah Khan">
+          <div><p class="reviewer-name">Sarah Khan</p><p class="stars">★★★★★</p></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <p class="review-text">"The cushions are beautiful and the fabric is so comfortable."</p>
+        <div class="reviewer">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Ayesha Malik">
+          <div><p class="reviewer-name">Ayesha Malik</p><p class="stars">★★★★★</p></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <p class="review-text">"Excellent service and fast delivery. Highly recommended to everyone!"</p>
+        <div class="reviewer">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80" alt="Maria Ahmed">
+          <div><p class="reviewer-name">Maria Ahmed</p><p class="stars">★★★★★</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <div class="newsletter-inner">
+      <h2>Join Our Newsletter</h2>
+      <p>Get updates on new arrivals, discounts and decor tips.</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Enter your email address" id="newsletter-email">
+        <button onclick="subscribeNewsletter()">Subscribe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="section-title"><h2>FAQ</h2><div class="section-divider"></div></div>
+    <div class="faq-inner">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">How long does delivery take? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Standard delivery takes 3–5 business days. Express shipping is available at checkout for 1–2 day delivery.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Do you offer free shipping? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Yes! Free shipping on all orders over $50. Orders under $50 have a flat shipping fee of $5.99.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Can I return or exchange? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Absolutely. We offer 30-day hassle-free returns. Items must be in original condition and packaging.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">What materials do you use? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>We use premium cotton, velvet, and linen fabrics. All materials are hypoallergenic and OEKO-TEX certified.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">How do I care for the pillows? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Machine wash on gentle cycle with cold water. Tumble dry low. Do not bleach or iron the fabric surface.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section class="blog-section">
+    <div class="section-title"><h2>Blog Section</h2><div class="section-divider"></div></div>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600&q=80" alt="Style Blog">
+        <div class="blog-card-body">
+          <span class="blog-tag">Styling</span>
+          <h3>5 Tips to Style Your Bedroom Like a Pro</h3>
+          <p>Transform your bedroom into a sanctuary with these expert styling tips and decor ideas.</p>
+          <a class="read-more" href="#">Read More →</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img src="https://images.unsplash.com/photo-1616627547584-bf28cee262db?w=600&q=80" alt="Pillow Guide">
+        <div class="blog-card-body">
+          <span class="blog-tag">Guide</span>
+          <h3>How to Choose the Perfect Pillow</h3>
+          <p>A complete guide to finding the right pillow for your sleep style and comfort needs.</p>
+          <a class="read-more" href="#">Read More →</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Decor Trends">
+        <div class="blog-card-body">
+          <span class="blog-tag">Trends</span>
+          <h3>Top Home Decor Trends This Season</h3>
+          <p>Discover the hottest home decor trends that are taking over interiors this season.</p>
+          <a class="read-more" href="#">Read More →</a>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <button class="btn btn-outline">View All Blogs</button>
+    </div>
+  </section>
+
+  <!-- Instagram Feed -->
+  <section class="instagram-section">
+    <div class="section-title"><h2>Follow Us on Instagram</h2><p>Follow us for daily decor inspiration</p><div class="section-divider"></div></div>
+    <div class="insta-grid">
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1588880331179-bc9b93a8cb5e?w=300&q=75" alt="insta"><div class="insta-overlay">📷</div></div>
+      <div class="insta-item"><img src="images (1).jpg" alt="insta"><div class="insta-overlay">📷</div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1591370874773-6702e8f12fd8?w=300&q=75" alt="insta"><div class="insta-overlay">📷</div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?w=300&q=75" alt="insta"><div class="insta-overlay">📷</div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=300&q=75" alt="insta"><div class="insta-overlay">📷</div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=300&q=75" alt="insta"><div class="insta-overlay">📷</div></div>
+    </div>
+    <div style="margin-top:32px"><button class="btn btn-outline" onclick="showToast('Opening Instagram...')">Follow Us on Instagram</button></div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="logo-name">🪶 PillowNest</span>
+          <span class="logo-tag">Comfort Meets Style</span>
+          <p>At PillowNest, we believe every home deserves comfort and style. Premium pillows and home decor for every home.</p>
+          <div class="social-links">
+            <a href="#" onclick="showToast('Facebook')">f</a>
+            <a href="#" onclick="showToast('Instagram')">📷</a>
+            <a href="#" onclick="showToast('Pinterest')">P</a>
+            <a href="#" onclick="showToast('YouTube')">▶</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('about')">About</a></li>
+            <li><a href="#" onclick="showPage('collection')">Collection</a></li>
+            <li><a href="#" onclick="showPage('gallery')">Gallery</a></li>
+            <li><a href="#" onclick="showPage('reviews')">Reviews</a></li>
+            <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <ul>
+            <li><a href="#" onclick="showToast('FAQ Page')">FAQ</a></li>
+            <li><a href="#" onclick="showToast('Shipping Info')">Shipping & Delivery</a></li>
+            <li><a href="#" onclick="showToast('Returns Policy')">Returns</a></li>
+            <li><a href="#" onclick="showToast('Privacy Policy')">Privacy Policy</a></li>
+            <li><a href="#" onclick="showToast('Terms')">Terms & Conditions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <div class="footer-contact">
+            <p>📞 +1 234 567 8900</p>
+            <p>✉️ info@pillownest.com</p>
+            <p>📍 123 Comfort Lane,<br>Decor City, USA</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 PillowNest. All Rights Reserved.</p>
+        <p>Made with ♥ for your comfort</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ==============================
+     ABOUT PAGE
+================================-->
+<div id="page-about" class="page">
+  <div style="background:var(--warm-white);padding:80px 24px">
+    <div class="about-hero" style="max-width:1100px;margin:0 auto">
+      <div>
+        <p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--brown);margin-bottom:12px;font-weight:500">Our Story</p>
+        <h2>About Our Brand</h2>
+        <p>At PillowNest, we believe that every home deserves comfort and style. Our journey began with a simple idea to create high-quality, beautiful and comfortable pillows and decor for every home.</p>
+        <p>Our mission is to provide products that bring warmth, elegance and happiness to your everyday life.</p>
+        <button class="btn btn-primary" style="margin-top:24px" onclick="showPage('collection')">Our Collection</button>
+      </div>
+      <img src="https://images.unsplash.com/photo-1616627547584-bf28cee262db?w=700&q=80" alt="About PillowNest" style="width:100%;height:420px;object-fit:cover">
+    </div>
+  </div>
+
+  <!-- Team -->
+  <section class="team-section">
+    <div class="section-title"><h2>Our Team</h2><div class="section-divider"></div></div>
+    <div class="team-grid">
+      <div class="team-card">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="Ayesha Khan">
+        <h3>Ayesha Khan</h3><p>Founder & Designer</p>
+      </div>
+      <div class="team-card">
+        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80" alt="Sara Ali">
+        <h3>Sara Ali</h3><p>Creative Director</p>
+      </div>
+      <div class="team-card">
+        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&q=80" alt="Zainab Fatima">
+        <h3>Zainab Fatima</h3><p>Head of Design</p>
+      </div>
+      <div class="team-card">
+        <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=400&q=80" alt="Hina Raza">
+        <h3>Hina Raza</h3><p>Styling Expert</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quality Promise -->
+  <section class="quality-section">
+    <div class="section-title"><h2>Quality Promise</h2><div class="section-divider"></div></div>
+    <div class="quality-inner">
+      <img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e6?w=700&q=80" alt="Quality Fabric">
+      <div>
+        <ul class="quality-points">
+          <li>We only use premium quality materials that are soft, durable and safe.</li>
+          <li>Every product is carefully crafted with attention to detail.</li>
+          <li>We promise ultimate comfort and long lasting quality for your home.</li>
+        </ul>
+        <p class="quality-sig">PillowNest ♥</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="logo-name">🪶 PillowNest</span>
+          <span class="logo-tag">Comfort Meets Style</span>
+          <p>Premium pillows and home decor for every home.</p>
+          <div class="social-links">
+            <a href="#">f</a><a href="#">📷</a><a href="#">P</a><a href="#">▶</a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Quick Links</h4><ul>
+          <li><a href="#" onclick="showPage('home')">Home</a></li>
+          <li><a href="#" onclick="showPage('collection')">Collection</a></li>
+          <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Customer Care</h4><ul>
+          <li><a href="#">FAQ</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Contact</h4><div class="footer-contact">
+          <p>📞 +1 234 567 8900</p><p>✉️ info@pillownest.com</p>
+        </div></div>
+      </div>
+      <div class="footer-bottom"><p>© 2024 PillowNest. All Rights Reserved.</p></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ==============================
+     COLLECTION PAGE
+================================-->
+<div id="page-collection" class="page">
+  <div class="collection-header">
+    <div class="section-title"><h2>Collection</h2><p>Explore our wide range of premium pillows and decor</p><div class="section-divider"></div></div>
+    <div class="collection-filters">
+      <button class="filter-btn active" onclick="filterProducts(this,'all')">All</button>
+      <button class="filter-btn" onclick="filterProducts(this,'bedroom')">Bedroom Pillows</button>
+      <button class="filter-btn" onclick="filterProducts(this,'sofa')">Sofa Cushions</button>
+      <button class="filter-btn" onclick="filterProducts(this,'luxury')">Luxury Collection</button>
+      <button class="filter-btn" onclick="filterProducts(this,'kids')">Kids Collection</button>
+    </div>
+  </div>
+  <div class="collection-grid-section">
+    <div class="collection-grid" id="collection-grid">
+      <!-- Products injected by JS -->
+    </div>
+    <div class="load-more-wrap"><button class="btn btn-outline" onclick="loadMore()">Load More</button></div>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand"><span class="logo-name">🪶 PillowNest</span><span class="logo-tag">Comfort Meets Style</span><p>Premium pillows and home decor.</p><div class="social-links"><a href="#">f</a><a href="#">📷</a></div></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#" onclick="showPage('home')">Home</a></li><li><a href="#" onclick="showPage('about')">About</a></li><li><a href="#" onclick="showPage('contact')">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Customer Care</h4><ul><li><a href="#">FAQ</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><div class="footer-contact"><p>📞 +1 234 567 8900</p><p>✉️ info@pillownest.com</p></div></div>
+      </div>
+      <div class="footer-bottom"><p>© 2024 PillowNest. All Rights Reserved.</p></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ==============================
+     GALLERY PAGE
+================================-->
+<div id="page-gallery" class="page">
+  <section class="gallery-section">
+    <div class="section-title"><h2>Gallery</h2><p>Get inspired by beautiful spaces with cozy decor ideas</p><div class="section-divider"></div></div>
+    <div class="gallery-masonry">
+      <div class="gallery-item tall"><img src="https://images.unsplash.com/photo-1616627547584-bf28cee262db?w=600&q=80" alt="Gallery 1"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600&q=80" alt="Gallery 3"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?w=600&q=80" alt="Gallery 4"></div>
+      <div class="gallery-item tall"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Gallery 5"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1588880331179-bc9b93a8cb5e?w=600&q=80" alt="Gallery 6"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1591370874773-6702e8f12fd8?w=600&q=80" alt="Gallery 7"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=600&q=80" alt="Gallery 8"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80" alt="Gallery 9"></div>
+      <div class="gallery-item"><img src="images (2).jpg?w=600&q=80"></div>
+    </div>
+  </section>
+
+  <section class="video-section">
+    <h2>Watch Our Story</h2>
+    <p>A glimpse into our world of comfort and style.</p>
+    <div class="video-placeholder" onclick="showToast('Playing video...')">
+      <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80" alt="Video thumbnail">
+      <div class="play-btn">▶</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand"><span class="logo-name">🪶 PillowNest</span><span class="logo-tag">Comfort Meets Style</span><p>Premium pillows and home decor.</p><div class="social-links"><a href="#">f</a><a href="#">📷</a></div></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#" onclick="showPage('home')">Home</a></li><li><a href="#" onclick="showPage('collection')">Collection</a></li></ul></div>
+        <div class="footer-col"><h4>Customer Care</h4><ul><li><a href="#">FAQ</a></li><li><a href="#">Returns</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><div class="footer-contact"><p>📞 +1 234 567 8900</p></div></div>
+      </div>
+      <div class="footer-bottom"><p>© 2024 PillowNest. All Rights Reserved.</p></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ==============================
+     REVIEWS PAGE
+================================-->
+<div id="page-reviews" class="page">
+  <div class="reviews-hero">
+    <div class="section-title"><h2>Customer Reviews</h2><p>See what our happy customers say about us.</p><div class="section-divider"></div></div>
+  </div>
+  <div class="reviews-big-grid">
+    <div class="reviews-grid" style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
+      <div class="review-card"><p class="review-text">"The quality is beyond amazing! The pillows are so soft and comfortable."</p><div class="reviewer"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Sarah"><div><p class="reviewer-name">Sarah Khan</p><p class="stars">★★★★★</p></div></div></div>
+      <div class="review-card"><p class="review-text">"Beautiful designs and perfect finishing. I absolutely love it!"</p><div class="reviewer"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Ayesha"><div><p class="reviewer-name">Ayesha Malik</p><p class="stars">★★★★★</p></div></div></div>
+      <div class="review-card"><p class="review-text">"Fast delivery and great customer service. Will shop again!"</p><div class="reviewer"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80" alt="Maria"><div><p class="reviewer-name">Maria Ahmed</p><p class="stars">★★★★★</p></div></div></div>
+    </div>
+  </div>
+
+  <section class="success-section">
+    <div class="section-title"><h2>Success Stories</h2><p>Real homes, real happiness.</p><div class="section-divider"></div></div>
+    <div class="success-grid">
+      <div class="success-card">
+        <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?w=600&q=80" alt="Success 1">
+        <div class="success-card-body"><p>"PillowNest products totally transformed my bedroom."</p><span>– Hira, New York</span></div>
+      </div>
+      <div class="success-card">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Success 2">
+        <div class="success-card-body"><p>"Perfect cushions for my living room. Everyone compliments them!"</p><span>– Sarah, California</span></div>
+      </div>
+      <div class="success-card">
+        <img src="https://images.unsplash.com/photo-1616627547584-bf28cee262db?w=600&q=80" alt="Success 3">
+        <div class="success-card-body"><p>"Love the colors and quality. Perfect for my modern home."</p><span>– Alina, Texas</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand"><span class="logo-name">🪶 PillowNest</span><span class="logo-tag">Comfort Meets Style</span><p>Premium pillows and home decor.</p><div class="social-links"><a href="#">f</a><a href="#">📷</a></div></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#" onclick="showPage('home')">Home</a></li><li><a href="#" onclick="showPage('collection')">Collection</a></li></ul></div>
+        <div class="footer-col"><h4>Customer Care</h4><ul><li><a href="#">FAQ</a></li><li><a href="#">Returns</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><div class="footer-contact"><p>📞 +1 234 567 8900</p></div></div>
+      </div>
+      <div class="footer-bottom"><p>© 2024 PillowNest. All Rights Reserved.</p></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ==============================
+     CONTACT PAGE
+================================-->
+<div id="page-contact" class="page">
+  <section class="contact-section">
+    <div class="section-title"><h2>Contact Us</h2><p>We'd love to hear from you!</p><div class="section-divider"></div></div>
+    <div class="contact-inner">
+      <div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:400;color:var(--dark-brown);margin-bottom:24px;letter-spacing:.5px;text-transform:uppercase;">Send Us a Message</h3>
+        <div class="contact-form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Your Name" id="contact-name">
+        </div>
+        <div class="contact-form-group">
+          <label>Your Email</label>
+          <input type="email" placeholder="Your Email" id="contact-email">
+        </div>
+        <div class="contact-form-group">
+          <label>Your Message</label>
+          <textarea placeholder="Your Message" id="contact-message"></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="sendMessage()">Send Message</button>
+      </div>
+      <div>
+        <div class="contact-details">
+          <h3>Contact Details</h3>
+          <div class="contact-item"><span class="contact-item-icon">📞</span><div class="contact-item-text"><p>+1 234 567 8900</p></div></div>
+          <div class="contact-item"><span class="contact-item-icon">✉️</span><div class="contact-item-text"><p>info@pillownest.com</p></div></div>
+          <div class="contact-item"><span class="contact-item-icon">📍</span><div class="contact-item-text"><p>123 Comfort Lane,<br>Decor City, USA</p></div></div>
+        </div>
+        <div class="follow-section">
+          <h4>Follow Us</h4>
+          <div class="social-links">
+            <a href="#" onclick="showToast('Facebook')">f</a>
+            <a href="#" onclick="showToast('Instagram')">📷</a>
+            <a href="#" onclick="showToast('Pinterest')">P</a>
+            <a href="#" onclick="showToast('YouTube')">▶</a>
+          </div>
+        </div>
+        <div class="map-placeholder">📍 123 Comfort Lane, Decor City, USA</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand"><span class="logo-name">🪶 PillowNest</span><span class="logo-tag">Comfort Meets Style</span><p>Premium pillows and home decor for every home.</p><div class="social-links"><a href="#">f</a><a href="#">📷</a><a href="#">P</a><a href="#">▶</a></div></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#" onclick="showPage('home')">Home</a></li><li><a href="#" onclick="showPage('about')">About</a></li><li><a href="#" onclick="showPage('collection')">Collection</a></li></ul></div>
+        <div class="footer-col"><h4>Customer Care</h4><ul><li><a href="#">FAQ</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li></ul></div>
+        <div class="footer-col"><h4>Contact Info</h4><div class="footer-contact"><p>📞 +1 234 567 8900</p><p>✉️ info@pillownest.com</p><p>📍 123 Comfort Lane, Decor City, USA</p></div></div>
+      </div>
+      <div class="footer-bottom"><p>© 2024 PillowNest. All Rights Reserved.</p><p>Made with ♥ for your comfort</p></div>
+    </div>
+  </footer>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+<!-- Scroll Top -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>
